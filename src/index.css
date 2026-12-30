@@ -8,7 +8,10 @@
 h1,h2,h3{font-family:Khand,Mukta,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:20px;font-weight:600}
 a{color:var(--pen);text-underline-offset:3px}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;width:100%}p,li{max-width:70ch;overflow-wrap:break-word}}
-@layer components{.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--rose);color:var(--rose);background:transparent;font-weight:600;text-decoration:none;line-height:1.3}.btn.pri{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
+@layer components{.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(310px,86vw);height:100dvh;max-height:none;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:0;border-right:1px solid var(--line)}.side::backdrop{background:rgb(20 8 14/.5)}.side[open]{animation:side .18s ease-out}
+.bleed{box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--rose);color:var(--rose);background:transparent;font-weight:600;text-decoration:none;line-height:1.3}.btn.pri{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
 .bub{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--rose);color:var(--rose);font-weight:600;font-size:15px;line-height:1}.bub.fill{background:var(--pen);border-color:var(--pen);color:var(--onpen)}
 .row{border-top:1px solid var(--line);padding-block:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes side{from{transform:translateX(-100%)}}
